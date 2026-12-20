@@ -488,7 +488,7 @@ function cell(t,c){
   if(!applies(t,c))return '<td class="void'+(c.acc?' acc':'')+'"></td>';
   var cls=c.acc?' class="acc"':'',a=' data-t="'+t.id+'" data-o="'+c.id+'"';
   if(t.max){var n=val(t,c.id);
-    return '<td'+cls+'><span class="cnt"><button class="dec" data-act="dec"'+a+(n<=0?' disabled':'')+' aria-label="감소">−</button><b class="'+(n>=t.max?'full':'')+'"><input class="cn" type="number" inputmode="numeric" min="0" max="'+t.max+'" value="'+n+'" style="width:'+String(t.max).length+'ch"'+a+' aria-label="'+esc(t.name)+' 횟수">/'+t.max+'</b><button data-act="inc" title="우클릭: 최대치까지 채우기"'+a+(n>=t.max?' disabled':'')+' aria-label="증가">＋</button></span></td>'}
+    return '<td'+cls+'><span class="cnt"><button class="dec" data-act="dec" title="우클릭: 0으로 비우기"'+a+(n<=0?' disabled':'')+' aria-label="감소">−</button><b class="'+(n>=t.max?'full':'')+'"><input class="cn" type="number" inputmode="numeric" min="0" max="'+t.max+'" value="'+n+'" style="width:'+String(t.max).length+'ch"'+a+' aria-label="'+esc(t.name)+' 횟수">/'+t.max+'</b><button data-act="inc" title="우클릭: 최대치까지 채우기"'+a+(n>=t.max?' disabled':'')+' aria-label="증가">＋</button></span></td>'}
   var on=val(t,c.id);
   return '<td'+cls+'><button class="chk'+(on?' on':'')+'" data-act="chk"'+a+' aria-label="'+esc(t.name)+' 체크">✓</button></td>';
 }
@@ -607,9 +607,10 @@ document.addEventListener('input',function(e){
   save();render();
 });
 document.addEventListener('contextmenu',function(e){
-  var b=e.target.closest&&e.target.closest('button[data-act="inc"]');if(!b)return;
-  e.preventDefault();var t=S.tasks.filter(function(x){return x.id===b.dataset.t})[0];
-  if(t&&val(t,b.dataset.o)<t.max)setv(t,b.dataset.o,t.max);
+  var b=e.target.closest&&e.target.closest('button[data-act="inc"],button[data-act="dec"]');if(!b)return;
+  e.preventDefault();var t=S.tasks.filter(function(x){return x.id===b.dataset.t})[0];if(!t)return;
+  if(b.dataset.act==='inc'){if(val(t,b.dataset.o)<t.max)setv(t,b.dataset.o,t.max)}
+  else if(val(t,b.dataset.o)>0)setv(t,b.dataset.o,0);
 });
 document.addEventListener('pointerdown',function(e){window._ovd=(e.target.id==='ov')},true);
 document.addEventListener('click',function(e){
