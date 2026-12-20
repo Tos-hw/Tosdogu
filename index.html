@@ -222,7 +222,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function def(){
   var A=[['계정1',['1-1','1-2']],['계정2',['2-1','2-2']],['계정3',['3-1']]];
   var accounts=A.map(function(a){return{id:uid(),name:a[0],chars:a[1].map(function(c){return{id:uid(),name:c}})}});
-  var T=[['daily','챌린지 모드','char',0,''],['daily','분열 특이점','char',0,''],['daily','용병단 의뢰','char',0,''],
+  var T=[['daily','챌린지 모드','char',0,''],['daily','분열 특이점','account',0,''],['daily','용병단 의뢰','char',0,''],
   ['raid','주간 보스 레이드','account',0,''],['raid','베르니케의 파편 던전','account',0,''],['raid','길드 아지트 미션','account',0,''],
   ['raid','거짓된 광휘','char',0,'레이드'],['raid','타락한 심판','char',0,'레이드'],['raid','즈메이','char',0,'레이드'],['raid','벨리오라','char',0,'레이드'],['raid','라이마라','char',0,'레이드'],['raid','레다니아','char',0,'레이드'],
   ['buy','분열 특이점 입장권 구매','account',7,''],['buy','챌린지 모드 구매','account',22,''],
