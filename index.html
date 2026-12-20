@@ -20,6 +20,8 @@
 #side .brand{font-weight:700;font-size:15px;padding:4px 10px 12px}
 .sitem{white-space:nowrap;display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:10px 10px;border-radius:9px;border:0;background:transparent;color:var(--ink);text-decoration:none;font:inherit;font-size:14px;cursor:pointer}
 .sitem:hover{background:var(--soft);filter:none}.sitem.on{background:var(--accent);color:#fff}
+.sitem.ext{font-size:13px}
+.sgrp{margin:14px 10px 4px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;font-weight:700;color:var(--muted)}
 .sitem .pop{margin-left:auto;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px}
 .sitem.on .pop{color:#fff;border-color:rgba(255,255,255,.5)}
 .navbtn{display:none;padding:6px 11px;font-size:16px}
@@ -169,6 +171,10 @@ footer{max-width:1400px;margin:0 auto;padding:0 18px 24px;font-size:12px;color:v
   <a class="sitem" href="#icor" data-view="icor">🔮 아이커 계산기</a>
   <button class="sitem" data-act="gem">💎 스킬쥬얼 계산기<span class="pop">창</span></button>
   <a class="sitem" id="guideLink" href="#home" target="_blank" rel="noopener">📖 뉴비 가이드<span class="pop">↗</span></a>
+  <div class="sgrp">외부 링크</div>
+  <a class="sitem ext" href="https://gihyeonofsoul.com/" target="_blank" rel="noopener">🗃️ Gihyeonofsoul (TOS DB)</a>
+  <a class="sitem ext" href="https://cafe.naver.com/treeofsavior/121" target="_blank" rel="noopener">☕ 퓨리허브님 네이버카페</a>
+  <a class="sitem ext" href="https://cafe.naver.com/tosaddon" target="_blank" rel="noopener">🧩 애드온관련 네이버카페</a>
 </nav>
 <div id="scrim" data-act="navclose" hidden></div>
 <div class="content">
@@ -224,7 +230,51 @@ function def(){
   accounts.forEach(function(a){a.rep=a.chars[0].id});return{accounts:accounts,tasks:T.map(function(x){return{id:uid(),reset:x[0],name:x[1],scope:x[2],max:x[3],group:x[4]}}),values:{},open:{},widths:{},cells:{},fit:true,auto:true};
 }
 var S=load(),edit=false;
-function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.accounts&&d.tasks){d.values=d.values||{};d.open=d.open||{};d.widths=d.widths||{};d.cells=d.cells||{};if(d.auto===undefined)d.auto=true;if(d.fit===undefined)d.fit=true;d.tasks.forEach(function(t){if(t.name==='길드 아지트'&&t.scope==='char'){t.scope='account';delete d.values[t.id]}});(function(){var q=d.tasks.filter(function(t){return t.name==='일일퀘스트'&&t.reset==='daily'})[0];if(q){d.tasks.splice(d.tasks.indexOf(q),1);var k=-1;d.tasks.forEach(function(t,i){if(t.reset==='daily'&&t.name==='분열 특이점')k=i});d.tasks.splice(k+1,0,q)}var R={'일일퀘스트':'용병단 의뢰','잔재의 베르니케 던전':'베르니케의 파편 던전','길드 아지트':'길드 아지트 미션','광휘':'거짓된 광휘','타락':'타락한 심판','벨리':'벨리오라','라이':'라이마라','레다':'레다니아'};d.tasks.forEach(function(t){if(R[t.name])t.name=R[t.name]})})();d.accounts.forEach(function(a){if(!a.chars.some(function(c){return c.id===a.rep}))a.rep=a.chars.length?a.chars[0].id:null;d.tasks.forEach(function(t){if(t.scope==='account'&&a.rep){var v=d.values[t.id];if(v&&a.id in v){if(!(a.rep in v))v[a.rep]=v[a.id];delete v[a.id]}}})});return d}}}catch(e){}return def()}
+function migrateTasks(d){
+  var aliases={
+    '일일퀘스트':'용병단 의뢰','잔재의 베르니케 던전':'베르니케의 파편 던전',
+    '길드 아지트':'길드 아지트 미션','광휘':'거짓된 광휘','타락':'타락한 심판',
+    '벨리':'벨리오라','라이':'라이마라','레다':'레다니아'
+  };
+  d.tasks.forEach(function(t){
+    if(t.name==='길드 아지트'&&t.scope==='char'){
+      t.scope='account';
+      delete d.values[t.id];
+    }
+    if(aliases[t.name])t.name=aliases[t.name];
+  });
+  var daily=d.tasks.find(function(t){return t.name==='용병단 의뢰'&&t.reset==='daily'});
+  var split=d.tasks.findIndex(function(t){return t.name==='분열 특이점'&&t.reset==='daily'});
+  if(daily&&split>=0){
+    d.tasks.splice(d.tasks.indexOf(daily),1);
+    var splitAfter=d.tasks.findIndex(function(t){return t.name==='분열 특이점'&&t.reset==='daily'});
+    if(splitAfter>=0)d.tasks.splice(splitAfter+1,0,daily);else d.tasks.push(daily);
+  }
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw)return def();
+    var d=JSON.parse(raw);
+    if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.tasks))return def();
+    d.values=d.values||{};d.open=d.open||{};d.widths=d.widths||{};d.cells=d.cells||{};
+    if(d.auto===undefined)d.auto=true;
+    if(d.fit===undefined)d.fit=true;
+    migrateTasks(d);
+    d.accounts.forEach(function(a){
+      a.chars=Array.isArray(a.chars)?a.chars:[];
+      if(!a.chars.some(function(c){return c.id===a.rep}))a.rep=a.chars.length?a.chars[0].id:null;
+      d.tasks.forEach(function(t){
+        var values=d.values[t.id];
+        if(t.scope==='account'&&a.rep&&values&&a.id in values){
+          if(!(a.rep in values))values[a.rep]=values[a.id];
+          delete values[a.id];
+        }
+      });
+    });
+    return d;
+  }catch(e){return def()}
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function wst(k){var w=S.widths&&S.widths[k];return w?' style="width:'+w+'px;min-width:'+w+'px;max-width:'+w+'px"':''}
 var HR=3600000,DAY=86400000;
@@ -314,7 +364,7 @@ document.addEventListener('pointerup',dropEnd);document.addEventListener('pointe
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&DR&&DR.on){DR.tgt=null;endDrag();window._jd=true;setTimeout(function(){window._jd=false},60)}});
 document.addEventListener('click',function(e){if(window._jd){e.stopPropagation();e.preventDefault()}},true);
 /* ===== 메뉴 / 화면 전환 ===== */
-var GUIDE_URL=''; /* 뉴비 가이드 링크를 여기에 넣으세요. 예: 'https://example.com/guide' */
+var GUIDE_URL='https://docs.google.com/document/d/1ecLL6SS-Ablg_RqdI0fV0L6Yt1se1sRXntrcc99EtLQ/edit?usp=sharing'; /* 뉴비 가이드 링크를 여기에 넣으세요. 예: 'https://example.com/guide' */
 (function(){var a=document.getElementById('guideLink');if(a&&GUIDE_URL){a.href=GUIDE_URL}})();
 function route(){
   var h=(location.hash||'').replace('#',''),v=h==='icor'?'icor':'home';
@@ -605,6 +655,23 @@ document.addEventListener('input',function(e){
   var d=e.target.dataset;if(!d||!d.nm)return;
   if(d.nm==='a')S.accounts[d.i].name=e.target.value;else S.accounts[d.i].chars[d.j].name=e.target.value;
   save();render();
+});
+/* 아이커 표: 방향키·엔터로 칸 이동 */
+document.addEventListener('focusin',function(e){var c=e.target.classList;if(c&&(c.contains('ic')||c.contains('icn')))e.target.select()});
+document.addEventListener('keydown',function(e){
+  var t=e.target,c=t.classList;if(!c||!(c.contains('ic')||c.contains('icn'))||e.isComposing)return;
+  var k=e.key,dr=0,dc=0;
+  if(k==='Enter')dr=e.shiftKey?-1:1;
+  else if(k==='ArrowDown')dr=1;else if(k==='ArrowUp')dr=-1;
+  else if(k==='ArrowRight'&&t.selectionEnd===t.value.length)dc=1;
+  else if(k==='ArrowLeft'&&t.selectionStart===0)dc=-1;
+  else return;
+  var tr=t.closest('tr'),td=t.closest('th,td'),rows=[].slice.call(tr.closest('table').rows),ri=rows.indexOf(tr),ci=td.cellIndex;
+  var inp=function(r,cc){var x=rows[r]&&rows[r].cells[cc];return x?x.querySelector('input.ic,input.icn'):null};
+  var f=null;
+  if(dr){for(var r=ri+dr;r>=0&&r<rows.length;r+=dr){f=inp(r,ci);if(f)break}}
+  else{for(var q=ci+dc;q>=0&&q<tr.cells.length;q+=dc){f=inp(ri,q);if(f)break}}
+  e.preventDefault();if(f)f.focus();
 });
 document.addEventListener('contextmenu',function(e){
   var b=e.target.closest&&e.target.closest('button[data-act="inc"],button[data-act="dec"]');if(!b)return;
