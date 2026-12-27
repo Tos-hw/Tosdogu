@@ -11,9 +11,7 @@
 <meta property="og:description" content="계정·캐릭터별 숙제 체크와 아이커, 스킬쥬얼 계산기. 가입 없이 쓸 수 있어요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f3f4f8;--card:#fff;--ink:#1f2335;--muted:#7a8095;--line:#e8eaf1;--soft:#eef0f6;--accent:#5b4fcf;--green:#1b9468;--greenbg:#dff4ea;--head:#fafaff;--void:#f8f9fc;--warn:#b4533f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151724;--card:#1e2132;--ink:#e8e9f3;--muted:#8d93aa;--line:#2b2f45;--soft:#2a2e45;--accent:#8c82f0;--green:#4fd1a0;--greenbg:#1d3b34;--head:#232740;--void:#1a1d2d;--warn:#ef8f7a}}
-:root[data-theme="dark"]{--bg:#151724;--card:#1e2132;--ink:#e8e9f3;--muted:#8d93aa;--line:#2b2f45;--soft:#2a2e45;--accent:#8c82f0;--green:#4fd1a0;--greenbg:#1d3b34;--head:#232740;--void:#1a1d2d;--warn:#ef8f7a}
+:root{color-scheme:light;--bg:#f3f4f8;--card:#fff;--ink:#1f2335;--muted:#7a8095;--line:#e8eaf1;--soft:#eef0f6;--accent:#5b4fcf;--green:#1b9468;--greenbg:#dff4ea;--head:#fafaff;--void:#f8f9fc;--warn:#b4533f}
 *{box-sizing:border-box}
 .app{display:flex;min-height:100vh;align-items:flex-start}
 .content{flex:1;min-width:0}
@@ -169,6 +167,16 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 footer .rt{margin-top:10px;padding:10px 12px;background:var(--card);border-radius:10px}
 footer{max-width:1400px;margin:0 auto;padding:0 18px 24px;font-size:12px;color:var(--muted);line-height:1.7}
 .gico{height:1.25em;width:1.25em;object-fit:contain;vertical-align:-.28em;margin-right:6px;image-rendering:auto}
+.gdwrap{max-width:1180px;margin:0 auto;padding:8px 18px 48px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.gdwrap .guide{padding:0;max-width:860px;margin:0}
+.gtoc{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;font-size:13px}
+.gtoc b{display:block;padding:2px 10px 8px;font-size:12px;color:var(--muted)}
+.gtoc button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:5px 10px;font:inherit;color:var(--ink);cursor:pointer;line-height:1.4;word-break:keep-all}
+.gtoc button.l2{padding-left:22px;color:var(--muted);font-size:12.5px}
+.gtoc button:hover{background:var(--soft)}
+.gtoc button.on{background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);font-weight:700}
+.gdoc h1,.gdoc h2{scroll-margin-top:14px}
+@media (max-width:980px){.gdwrap{grid-template-columns:minmax(0,1fr);padding:6px 10px 36px}.gtoc{position:static;max-height:none}.gtoc .gl{display:none}.gtoc.open .gl{display:block}.gtoc b{cursor:pointer;padding-bottom:2px}.gtoc b::after{content:" ▾ 펼치기"}.gtoc.open b::after{content:" ▴ 접기"}}
 /* ===== 인게임 애드온 ===== */
 .addon{max-width:1400px;margin:0 auto;padding:0 18px 8px}
 .adcard{word-break:keep-all;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;max-width:900px}
@@ -229,6 +237,8 @@ a.dlbtn:hover{filter:brightness(1.08)}
   <button class="navbtn" data-act="nav" aria-label="메뉴 열기">☰</button>
   <h1>📖 뉴비 가이드</h1>
 </header>
+<div class="gdwrap">
+<nav class="gtoc" id="gtoc" aria-label="가이드 목차"><b data-act="toc">목차</b><div class="gl" id="gtocList"></div></nav>
 <div class="guide">
 <p class="gsrc"><a href="https://docs.google.com/document/d/1ecLL6SS-Ablg_RqdI0fV0L6Yt1se1sRXntrcc99EtLQ/edit?usp=sharing" target="_blank" rel="noopener">원본 문서(구글 문서)에서 댓글 남기기 ↗</a></p>
 <article class="gdoc">
@@ -236,7 +246,7 @@ a.dlbtn:hover{filter:brightness(1.08)}
 <p>작성자 Lotz, 티타임</p>
 <p>클라페다, 8채널</p>
 <h1>Tree Of Savior에 오신 것을 환영합니다</h1>
-<p>작성자도 아직 뉴비입니다. 수정해야될 부분은 댓글 달아주세요!!</p>
+<p>작성자도 아직 뉴비입니다. 수정해야될 부분은 <a href="https://docs.google.com/document/d/1ecLL6SS-Ablg_RqdI0fV0L6Yt1se1sRXntrcc99EtLQ/edit?usp=sharing" target="_blank" rel="noopener">원본 문서(구글 문서)</a>에 댓글 달아주세요!!</p>
 <p>2026년 12월 현재 13차 포포부스트 이벤트 중입니다.</p>
 <p>무려 스페셜클래스 해금권 2개줌!!</p>
 <p>여신의 기도 이벤트로 경험치랑 이속 올려줘서 만렙도 편함!!</p>
@@ -504,13 +514,13 @@ a.dlbtn:hover{filter:brightness(1.08)}
 </article>
 </div>
 </div>
+</div>
 <div id="v-home" hidden>
 <header>
   <button class="navbtn" data-act="nav" aria-label="메뉴 열기">☰</button>
   <h1>🧭 트오세 숙제 체크</h1>
   <div class="bar util">
     <button data-act="auto" id="autoBtn">자동 초기화</button>
-    <button data-act="theme" id="themeBtn">다크 모드</button>
     <button data-act="backup">백업</button>
   </div>
   <div class="bar main">
@@ -638,8 +648,8 @@ function checkReset(){
   save();return ch;
 }
 function tick(){if(checkReset())render()}
-function curTheme(){return S.theme||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}
-function applyTheme(){var r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');var b=document.getElementById('themeBtn');if(b)b.textContent=curTheme()==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}
+function curTheme(){return 'light'}
+function applyTheme(){document.documentElement.setAttribute('data-theme','light')}
 function fitWidths(){
   if(document.getElementById('v-home').hidden)return;
   S.widths=S.widths||{};
@@ -864,11 +874,35 @@ function gemForm(){
   modal(h,true);gemUpdate();
 }
 
+
+/* ===== 뉴비 가이드 목차 ===== */
+(function(){
+  var doc=document.querySelector('.gdoc'),list=document.getElementById('gtocList');if(!doc||!list)return;
+  var hs=[].filter.call(doc.querySelectorAll('h1,h2'),function(h){return h!==doc.firstElementChild});
+  hs.forEach(function(h,i){
+    h.id='g-sec-'+i;
+    var b=document.createElement('button');b.type='button';b.className=h.tagName==='H2'?'l2':'l1';
+    b.textContent=h.textContent.trim();b.dataset.go=h.id;list.appendChild(b);
+  });
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('gtoc').classList.remove('open');
+  });
+  var btns=[].slice.call(list.children);
+  function mark(){
+    if(document.getElementById('v-guide').hidden)return;
+    var cur=0;for(var i=0;i<hs.length;i++){if(hs[i].getBoundingClientRect().top<120)cur=i;else break}
+    btns.forEach(function(b,i){b.classList.toggle('on',i===cur)});
+  }
+  window.addEventListener('scroll',mark,{passive:true});window.addEventListener('hashchange',function(){setTimeout(mark,50)});mark();
+})();
 /* ===== 메뉴·계산기 이벤트 ===== */
 document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('#side a.sitem'))closeNav();
   var b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;
   var a=b.dataset.act;
+  if(a==='toc'){document.getElementById('gtoc').classList.toggle('open');return}
   if(a==='gem'){closeNav();gemForm()}
   else if(a==='nav'){document.getElementById('side').classList.add('open');document.getElementById('scrim').hidden=false}
   else if(a==='navclose')closeNav();
@@ -1074,7 +1108,6 @@ document.addEventListener('click',function(e){
   else if(a==='addchar'){var ac=S.accounts[d.i];var nc={id:uid(),name:(d.i*1+1)+'-'+(ac.chars.length+1)};ac.chars.push(nc);if(!ac.rep)ac.rep=nc.id;save();membersForm();render();if(S.fit!==false)fitWidths()}
   else if(a==='delchar'){var ac2=S.accounts[d.i],gone=ac2.chars.splice(d.j,1)[0];if(gone&&ac2.rep===gone.id){if(ac2.chars.length)setRep(ac2,ac2.chars[0].id);else ac2.rep=null}save();membersForm();render();if(S.fit!==false)fitWidths()}
   else if(a==='delacc'){S.accounts.splice(d.i,1);save();membersForm();render();if(S.fit!==false)fitWidths()}
-  else if(a==='theme'){S.theme=curTheme()==='dark'?'light':'dark';save();applyTheme()}
   else if(a==='auto'){S.auto=S.auto===false;if(S.auto)S.checked=Date.now();save();render()}
   else if(a==='fitw'){S.fit=true;fitWidths()}
   else if(a==='backup')backupForm();
