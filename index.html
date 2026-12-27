@@ -874,7 +874,13 @@ function gemForm(){
 /* ===== 뉴비 가이드 목차 ===== */
 (function(){
   var doc=document.querySelector('.gdoc'),list=document.getElementById('gtocList');if(!doc||!list)return;
-  var hs=[].filter.call(doc.querySelectorAll('h1,h2'),function(h){return h!==doc.firstElementChild});
+  /* 직업추천 아래 작은 제목(소드맨·위저드…)은 목차에서 빼요 */
+  var skipUnder={'직업추천':1},top1='';
+  var hs=[].filter.call(doc.querySelectorAll('h1,h2'),function(h){
+    if(h===doc.firstElementChild)return false;
+    if(h.tagName==='H1'){top1=h.textContent.trim();return true}
+    return !skipUnder[top1];
+  });
   hs.forEach(function(h,i){
     h.id='g-sec-'+i;
     var b=document.createElement('button');b.type='button';b.className=h.tagName==='H2'?'l2':'l1';
