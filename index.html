@@ -49,6 +49,8 @@
 .ic-top button.ice{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent);border-color:var(--accent);font-weight:700}
 .ic-top button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .ict input.icn{font:inherit;font-weight:600;font-size:12px;width:76px;padding:4px 6px;border:1px dashed var(--accent);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+.ict .iccp{display:block;margin:3px 0 4px;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:6px;font:inherit;font-size:11px;font-weight:500;padding:1px 6px;cursor:pointer;white-space:nowrap}
+.ict .iccp:hover{color:var(--accent);border-color:var(--accent)}
 .ict .icx{margin-left:4px;border:0;background:none;color:var(--warn);font-size:15px;line-height:1;cursor:pointer;padding:0 2px}
 .ict th.rowh input.icn{text-align:left;font-size:13px;width:110px}
 .ic-top .tg2{color:var(--warn);font-weight:600}
@@ -798,7 +800,11 @@ function renderIcor(){
   h+='<div class="ic-wrap"><table class="ict"><thead><tr class="sum" id="icSumRow">'+icSumHtml()+'</tr><tr><th class="rowh">구분</th>'
    +IC.cols.map(function(s){return '<th class="'+('abcd'.indexOf(s[0])>=0?'hot':'')+'">'+nm('c',s[0],s[1])+'</th>'}).join('')+'</tr></thead><tbody>';
   IC.rows.forEach(function(r){
-    var v=IC.d[r[0]]||{};h+='<tr><th class="rowh">'+nm('r',r[0],r[1])+'</th>';
+    var v=IC.d[r[0]]||{};
+    /* 주무기2·보조무기2: 주무기1·보조무기1과 같은 옵션 복사 버튼 */
+    var cpFrom={w3:'w1',w4:'w2'}[r[0]],src=cpFrom&&IC.rows.filter(function(x){return x[0]===cpFrom})[0];
+    var cp=(!icEdit&&src)?'<button class="iccp" data-act="iccprow" data-from="'+cpFrom+'" data-to="'+r[0]+'">'+esc(src[1])+' 복사</button>':'';
+    h+='<tr><th class="rowh">'+nm('r',r[0],r[1])+cp+'</th>';
     IC.cols.forEach(function(s){
       if(s[0]==='p'&&!r[2]){h+='<td class="gray"></td>';return}
       h+='<td><input class="ic" inputmode="numeric" data-r="'+r[0]+'" data-s="'+s[0]+'" value="'+(v[s[0]]||'')+'" aria-label="'+esc(r[1])+' '+esc(s[1])+'"></td>';
@@ -932,6 +938,11 @@ document.addEventListener('click',function(e){
   else if(a==='iccoldel'){var dk=b.dataset.key;confirmM('이 열을 삭제할까요?',function(){IC.cols=IC.cols.filter(function(x){return x[0]!==dk});Object.keys(IC.d).forEach(function(r){delete IC.d[r][dk]});closeM();renderIcor()})}
   else if(a==='notice')noticeOpen();
   else if(a==='icedit'){icEdit=!icEdit;renderIcor()}
+  else if(a==='iccprow'){
+    var cf=b.dataset.from,ct=b.dataset.to,doCp=function(){var o={},sv=IC.d[cf]||{};Object.keys(sv).forEach(function(k){o[k]=sv[k]});IC.d[ct]=o;renderIcor()};
+    var has=Object.keys(IC.d[ct]||{}).some(function(k){return IC.d[ct][k]});
+    if(has)confirmM('이미 적힌 값을 '+(IC.rows.filter(function(x){return x[0]===cf})[0]||[0,''])[1]+' 값으로 바꿀까요?',doCp);else doCp();
+  }
   else if(a==='icbackup')icBackupForm();
   else if(a==='iccopy'){var bx=document.getElementById('ib_txt');bx.select();try{navigator.clipboard.writeText(bx.value)}catch(er){try{document.execCommand('copy')}catch(e2){}}document.getElementById('ib_msg').textContent='복사했어요.'}
   else if(a==='icimport'){try{var tx=document.getElementById('ib_in').value;icImport(tx);closeM();renderIcor()}catch(er){document.getElementById('ib_msg').textContent='올바른 백업 내용이 아니에요. 복사한 내용을 그대로 붙여넣어 주세요.'}}
