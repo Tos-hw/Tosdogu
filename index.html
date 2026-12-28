@@ -206,19 +206,34 @@ footer{max-width:1800px;margin:0 auto;padding:0 18px 24px;font-size:12px;color:v
 .popo .acts .a2{background:#fff;color:var(--accent);border:1px solid #d6d0f7}
 .popo svg{width:100%;height:auto;display:block}
 @media (max-width:760px){.popo{grid-template-columns:minmax(0,1fr)}.popo .art{display:none}.popo h3{font-size:24px}}
+.msplit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start}
+.msplit .evlist{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.nbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+.nbox h4{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--muted)}
+.nbox h4 a{font-weight:500;font-size:12px;color:var(--muted)}
+.nbox .src{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:4px}
+.nbox .src.st{background:#e7eefb;color:#2a5aa8}.nbox .src.of{background:#e9f6ef;color:#1b7a4f}
+.nbox ul{list-style:none;margin:0;padding:0}
+.nbox li{border-top:1px solid var(--line)}
+.nbox li:first-child{border-top:0}
+.nbox li a{display:flex;gap:10px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.45}
+.nbox li a:hover span:last-child{color:var(--accent);text-decoration:underline}
+.nbox li time{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:40px}
+.nbox .upd{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+@media (max-width:1000px){.msplit{grid-template-columns:minmax(0,1fr)}}
 .msec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .msec h3{margin:0;font-size:19px}
 .msec a{font-size:13px;color:var(--muted)}
-.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
-.ev{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink);text-decoration:none}
-.ev .g{display:flex;flex-wrap:wrap;gap:6px}
-.ev .g a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--accent);text-decoration:none;font-weight:600}
-.ev .g a:hover{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
-.ev .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;font-weight:700;font-size:15px;word-break:keep-all}
-.ev .d{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--muted)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.ev{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--ink)}
+.ev .t{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700;font-size:14.5px;word-break:keep-all}
+.ev .d{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--soft);color:var(--muted)}
 .ev .d.soon{background:#fde8e3;color:var(--warn)}
-.ev .p{margin-top:5px;font-size:13px;color:var(--muted);line-height:1.5}
-.ev .g{margin-top:8px;font-size:12px}
+.ev .b{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:3px}
+.ev .p{font-size:12.5px;color:var(--muted);line-height:1.45}
+.ev .g{flex:none;display:flex;gap:9px;font-size:12px;white-space:nowrap}
+.ev .g a{color:var(--accent);font-weight:600;text-decoration:none}
+.ev .g a:hover{text-decoration:underline}
 .evnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
 @media (max-width:860px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.mgrid{grid-template-columns:minmax(0,1fr)}.mwrap{padding:4px 10px 36px}.mhero{padding:20px}.mhero h2{font-size:23px}}
@@ -343,9 +358,17 @@ a.dlbtn:hover{filter:brightness(1.08)}
 <path d="M20 112 L190 20" stroke="#8c82e6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M178 14 L198 16 L190 34 Z" fill="#8c82e6"/>
 <g fill="#c3bcf4"><circle cx="40" cy="40" r="3"/><circle cx="70" cy="22" r="2"/><circle cx="120" cy="34" r="2.5"/><path d="M58 60 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></svg></div>
 </section>
-<div class="msec"><h3>🎉 진행 중인 이벤트</h3><a href="https://store.steampowered.com/news/app/2178420?l=koreana" target="_blank" rel="noopener">스팀 공지 전체 보기 ↗</a></div>
+<div class="msplit">
+<div>
+<div class="msec"><h3>🎉 진행 중인 이벤트</h3></div>
 <div class="evlist" id="evList"></div>
 <p class="evnote" id="evNote"></p>
+</div>
+<aside class="ntc">
+<div class="msec"><h3>📢 최근 공지사항</h3></div>
+<div class="nbox" id="ntList"></div>
+</aside>
+</div>
 </div>
 </div>
 <div id="v-dict" hidden>
@@ -1001,27 +1024,52 @@ var EVENTS=[
   {n:'황금 개복치 이벤트',p:'2026.12.15(화) 점검 후 ~ 2027.01.26(화) 점검 전',end:'2027-01-26T10:00:00+09:00',id:'693154271938480071',hp:'3754'},
   {n:'더 부드러워진 TOS! 영상 챌린지',p:'2026.12.22(화) 점검 후 ~ 2027.01.26(월) 23:59',end:'2027-01-27T00:00:00+09:00',id:'431946223142831851',hp:'3767'},
   {n:'겨울 놀이 축제 이벤트',p:'2026.12.15(화) 점검 후 ~ 2027.01.12(화) 점검 전',end:'2027-01-12T10:00:00+09:00',id:'693154271938480461',hp:'3758'},
+  {n:'TP 충전 보너스 이벤트',p:'2026.12.15(화) 점검 후 ~ 2026.12.29(화) 점검 전 · TP 꾸러미 보너스 2배 (300+20, 500+60, 900+180)',end:'2026-12-29T10:00:00+09:00',id:'693154271938480491',hp:'3756'},
   {n:'산타 엘 길드 미션 이벤트',p:'2026.12.15(화) 점검 후 ~ 2027.01.11(월) 23:59 · Lv.15 이상 길드',end:'2027-01-12T00:00:00+09:00',id:'693154271938480485',hp:'3754'}
 ];
+/* ===== 메인: 최근 공지사항 (스팀 · 공식 홈페이지) =====
+   GitHub Actions(.github/workflows/news.yml)가 1시간마다 data/notices.json 을 새로 만들어요.
+   페이지는 그 파일을 읽고, 못 읽으면 아래 NOTICES_FALLBACK(마지막으로 넣어 둔 목록)을 보여 줘요. */
+var NOTICES_URL='https://raw.githubusercontent.com/Tos-hw/tosdogu/main/data/notices.json';
+var NOTICES_FALLBACK={"steam": [{"d": "12.28", "t": "12.29(화) 정기점검 사전 안내 (10:00~15:00 5시간)", "id": "431946223142833208"}, {"d": "12.22", "t": "클라이언트 패치 완료 안내 (16:40)", "id": "431946223142831870"}, {"d": "12.22", "t": "12월 22일(화) 업데이트 내용 안내", "id": "431946223142831835"}, {"d": "12.22", "t": "[이벤트] 더 부드러워진 TOS! 영상 챌린지", "id": "431946223142831851"}, {"d": "12.21", "t": "12.22(화) 정기점검 사전 안내 (10:00~15:00 5시간)", "id": "431946223142831461"}], "official": [{"d": "12.28", "t": "패치노트 미리보기: 12월 28~29일", "o": "Patch Note Preview: December 28~29, 2026", "n": "3770"}, {"d": "12.22", "t": "점검 없는 패치: 12월 22일", "o": "Patch without Maintenance: December 22, 2026", "n": "3768"}, {"d": "12.23", "t": "[내용 추가] [이벤트] 더 부드러워진 TOS! 영상 챌린지", "o": "[UPDATE] [Event] Smoother Than Ever! TOS Video Challenge", "n": "3767"}, {"d": "12.22", "t": "[수정] 12월 21~22일 정기점검 안내", "o": "[EDITED] Scheduled Maintenance for December 21~22, 2026", "n": "3766"}, {"d": "12.22", "t": "[수정] 패치노트 미리보기: 12월 21~22일", "o": "[EDITED] Patch Note Preview: December 21~22, 2026", "n": "3765"}], "updated": "2026-12-28 20:30"};
+var NOTICES=null,noticesLoading=false;
+function renderNotices(){
+  var el=document.getElementById('ntList');if(!el)return;
+  if(!NOTICES&&!noticesLoading){noticesLoading=true;
+    fetch(NOTICES_URL+'?t='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){if(j&&j.steam&&j.official){NOTICES=j;renderNotices()}}).catch(function(){});}
+  var N=NOTICES||NOTICES_FALLBACK;
+  var li=function(x,href){return '<li><a href="'+href+'" target="_blank" rel="noopener"'+(x.o?' title="원문: '+esc(x.o)+'"':'')+'><time>'+esc(x.d)+'</time><span>'+esc(x.t)+'</span></a></li>'};
+  el.innerHTML='<h4><span><span class="src st">스팀</span>스팀 공지</span><a href="https://store.steampowered.com/news/app/2178420?l=koreana" target="_blank" rel="noopener">전체 ↗</a></h4><ul>'
+    +N.steam.slice(0,5).map(function(x){return li(x,'https://store.steampowered.com/news/app/2178420/view/'+x.id+'?l=koreana')}).join('')+'</ul>'
+    +'<h4><span><span class="src of">공식</span>공식 홈페이지</span><a href="https://treeofsavior.com/page/news/" target="_blank" rel="noopener">전체 ↗</a></h4><ul>'
+    +N.official.slice(0,5).map(function(x){return li(x,'https://treeofsavior.com/page/news/view.php?n='+x.n)}).join('')+'</ul>'
+    +'<p class="upd">1시간마다 자동 갱신 (마지막 '+esc(String(N.updated||'').replace(/^\d{4}-/,'').replace('-','.'))+')</p>';
+}
+function dLeft(end){
+  /* 한국 날짜 기준: 오늘 종료 / 내일 종료 / D-n */
+  var K=9*3600e3,D=864e5,today=Math.floor((Date.now()+K)/D),last=Math.floor((Date.parse(end)-1+K)/D),n=last-today;
+  return {n:n,t:n<=0?'오늘 종료':n===1?'내일 종료':'D-'+n};
+}
 function renderEvents(){
   var el=document.getElementById('evList');if(!el)return;
   var now=Date.now(),DAY=864e5;
   /* 배너로 따로 보여 줄 이벤트(포포 부스트) */
   var bn=EVENTS.filter(function(e){return e.banner&&Date.parse(e.end)>now})[0],bx=document.getElementById('popoBanner');
-  if(bx){bx.hidden=!bn;if(bn){var bl=Math.ceil((Date.parse(bn.end)-now)/DAY);
-    document.getElementById('popoPer').innerHTML='📅 '+esc(bn.p)+'<b>'+(bl<=1?'오늘 종료':'D-'+bl)+'</b>';
+  if(bx){bx.hidden=!bn;if(bn){var bl=dLeft(bn.end);
+    document.getElementById('popoPer').innerHTML='📅 '+esc(bn.p)+'<b>'+bl.t+'</b>';
     document.getElementById('popoLink').href='https://store.steampowered.com/news/app/2178420/view/'+bn.id+'?l=koreana';
     var ph=document.getElementById('popoHp');ph.hidden=!bn.hp;if(bn.hp)ph.href='https://treeofsavior.com/page/news/view.php?n='+bn.hp;}}
   var list=EVENTS.filter(function(e){return !e.banner&&Date.parse(e.end)>now}).sort(function(a,b){return Date.parse(a.end)-Date.parse(b.end)});
   el.innerHTML=list.map(function(e){
-    var left=Math.ceil((Date.parse(e.end)-now)/DAY),soon=left<=7;
+    var dl=dLeft(e.end),soon=dl.n<=7;
     return '<div class="ev">'
-      +'<span class="t"><span>'+esc(e.n)+'</span><span class="d'+(soon?' soon':'')+'">'+(left<=1?'오늘 종료':'D-'+left)+'</span></span>'
-      +'<span class="p" style="display:block">'+esc(e.p)+'</span><span class="g">'
-      +'<a href="https://store.steampowered.com/news/app/2178420/view/'+e.id+'?l=koreana" target="_blank" rel="noopener">스팀 안내 ↗</a>'
-      +(e.hp?'<a href="https://treeofsavior.com/page/news/view.php?n='+e.hp+'" target="_blank" rel="noopener">공식 홈페이지 ↗</a>':'')+'</span></div>';
+      +'<span class="t"><span>'+esc(e.n)+'</span><span class="d'+(soon?' soon':'')+'">'+dl.t+'</span></span>'
+      +'<div class="b"><span class="p">'+esc(e.p.replace(/20(\d\d)\./g,'$1.').replace(/ 점검 후/,''))+'</span><span class="g">'
+      +'<a href="https://store.steampowered.com/news/app/2178420/view/'+e.id+'?l=koreana" target="_blank" rel="noopener" title="스팀 안내">스팀 ↗</a>'
+      +(e.hp?'<a href="https://treeofsavior.com/page/news/view.php?n='+e.hp+'" target="_blank" rel="noopener" title="공식 홈페이지 안내 (영문)">공홈 ↗</a>':'')+'</span></div></div>';
   }).join('')||'<p class="evnote">지금 진행 중인 이벤트가 없어요.</p>';
-  document.getElementById('evNote').textContent='종료가 가까운 순서예요. 이벤트 목록 기준: '+EVENTS_UPDATED+' 공식 스팀·홈페이지 공지 (공식 홈페이지 안내는 영문)';
+  document.getElementById('evNote').textContent='종료가 가까운 순서예요. 이벤트 목록 기준: '+EVENTS_UPDATED+' 공식 스팀·홈페이지 공지 (공홈 안내는 영문)';
 }
 function route(){
   /* 주소를 그냥 열면 메인이 먼저 보여요. #guide = 뉴비 가이드, #dict = 트오세 사전, #home = 숙제 체크, #icor = 아이커 계산기, #gem = 스킬쥬얼 계산기, #addon = 자동 숙제 체크 애드온 */
@@ -1042,7 +1090,7 @@ function route(){
   if(v==='gem')gemForm();
   else if(v==='home'&&S.fit!==false)fitWidths();
   if(v==='guide'||v==='main'||v==='dict'||v==='addon')window.scrollTo(0,0);
-  if(v==='main')renderEvents();
+  if(v==='main'){renderEvents();renderNotices()}
 }
 function closeNav(){document.getElementById('side').classList.remove('open');document.getElementById('scrim').hidden=true}
 window.addEventListener('hashchange',route);
